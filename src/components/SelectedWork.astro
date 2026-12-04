@@ -18,7 +18,7 @@ const POSITION = { center: "object-center", left: "object-left", top: "object-to
     {projects.map((p) => (
       <a href={`/work/${p.id}`} draggable="false" class="group relative block w-[85vw] shrink-0 overflow-hidden rounded-[24px] border border-line bg-surface [scroll-snap-align:start] md:w-[560px]">
         <div class="h-[62vw] max-h-[440px] overflow-hidden bg-paper md:h-[380px]">
-          <img src={p.data.thumb ?? p.data.cover} alt={p.data.client} loading="lazy" draggable="false" class={`h-full w-full object-cover ${POSITION[p.data.thumbPosition]} transition-transform duration-700 group-hover:scale-105`} />
+          <img src={`/work/${p.id}/card.webp`} alt={p.data.client} width="800" height="500" loading="lazy" draggable="false" class={`h-full w-full object-cover ${POSITION[p.data.thumbPosition]} transition-transform duration-700 group-hover:scale-105`} />
         </div>
         <span class="absolute left-5 top-5 rounded-full bg-paper/90 px-3 py-1 text-[13px] font-medium text-ink backdrop-blur">{p.data.category}</span>
         <div class="p-6">
@@ -28,7 +28,7 @@ const POSITION = { center: "object-center", left: "object-left", top: "object-to
       </a>
     ))}    <!-- Explore more card -->
     <div class="flex w-[85vw] shrink-0 flex-col justify-between rounded-[24px] bg-ink p-8 text-white [scroll-snap-align:start] md:w-[420px]">
-      <span class="flex h-11 w-11 items-center justify-center rounded-[12px] bg-white/10 font-display text-[17px] font-semibold">MH<span class="text-signal-ondark">.</span></span>
+      <span class="flex h-11 w-11 items-center justify-center rounded-[12px] bg-white/10 font-display text-[17px] font-semibold">MH<span class="text-signal-ondark" aria-hidden="true">.</span></span>
       <div>
         <h3 class="font-display text-[clamp(1.6rem,3vw,2.1rem)] font-semibold leading-tight">
           Explore more of our work.

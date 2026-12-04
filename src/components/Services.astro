@@ -20,7 +20,7 @@ const img = (file) => `/services/${file}`;
     {services.map((s) => (
       <article class="group flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(14,17,22,0.3)]">
         <div class="relative h-44 overflow-hidden bg-paper">
-          <img src={img(s.img)} alt={s.t} loading="lazy" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <img src={img(s.img)} alt={s.t} width="800" height="447" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
         </div>
         <div class="flex flex-1 flex-col p-6">
           <div class="mb-3 flex items-center gap-3">
@@ -34,7 +34,7 @@ const img = (file) => `/services/${file}`;
     ))}
 
     <div class="flex h-full flex-col justify-between rounded-[20px] bg-ink p-6 text-white">
-      <span class="flex h-11 w-11 items-center justify-center rounded-[12px] bg-white/10 font-display text-[17px] font-semibold">MH<span class="text-signal-ondark">.</span></span>
+      <span class="flex h-11 w-11 items-center justify-center rounded-[12px] bg-white/10 font-display text-[17px] font-semibold">MH<span class="text-signal-ondark" aria-hidden="true">.</span></span>
       <div>
         <h3 class="text-[22px] font-semibold">One partner, start to finish.</h3>
         <p class="mt-2 text-[15px] text-white/60">Strategy, design, and build handled by the same senior hands.</p>

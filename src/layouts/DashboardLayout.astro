@@ -49,8 +49,7 @@ const path = Astro.url.pathname.replace(/\/$/, "");
     <meta name="robots" content="noindex, nofollow" />
     <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
-    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap" />
-    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700&display=swap" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <title>{title} — Mhal Studio Admin</title>
   </head>
@@ -62,7 +61,7 @@ const path = Astro.url.pathname.replace(/\/$/, "");
       <!-- Sidebar -->
       <aside id="dash-nav" class="fixed inset-y-0 left-0 z-40 flex w-60 -translate-x-full flex-col border-r border-line bg-surface transition-transform duration-300 md:static md:translate-x-0 [[data-nav=open]_&]:translate-x-0">
         <a href="/dashboard" class="flex h-14 shrink-0 items-center gap-2.5 border-b border-line px-5">
-          <span class="flex h-8 w-8 items-center justify-center rounded-[9px] bg-ink font-display text-[13px] font-semibold text-paper">MH<span class="text-signal-ondark">.</span></span>
+          <span class="flex h-8 w-8 items-center justify-center rounded-[9px] bg-ink font-display text-[13px] font-semibold text-paper">MH<span class="text-signal-ondark" aria-hidden="true">.</span></span>
           <span class="font-display text-[16px] font-semibold">Mhal Studio</span>
           <span class="rounded-full bg-signal/10 px-2 py-0.5 text-[11px] font-medium text-signal">Admin</span>
         </a>

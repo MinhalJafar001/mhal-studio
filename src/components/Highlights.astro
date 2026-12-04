@@ -1,20 +1,20 @@
 ---
+// Intrinsic sizes so the browser reserves the right space before each logo loads
 const clients = [
-  "Conventus PNG.webp",
-  "curated-logo-ff.webp",
-  "Dreamerce PNG.webp",
-  "powered-now.webp",
-  "Profound Publishers PNG.png",
-  "Revive PNG.svg",
-  "Scoop Analytics PNG.png",
-  "sterling-accountant-hub.webp",
+  { file: "Conventus PNG.webp", name: "Conventus", w: 400, h: 283 },
+  { file: "curated-logo-ff.webp", name: "Curated Kitchens & Bath", w: 480, h: 480 },
+  { file: "Dreamerce PNG.webp", name: "Dreamerce", w: 376, h: 64 },
+  { file: "powered-now.webp", name: "Powered Now", w: 480, h: 107 },
+  { file: "Profound Publishers PNG.png", name: "Profound Publishers", w: 236, h: 43 },
+  { file: "Revive PNG.svg", name: "Revive Real Estate", w: 145, h: 40 },
+  { file: "Scoop Analytics PNG.png", name: "Scoop Analytics", w: 850, h: 237 },
+  { file: "sterling-accountant-hub.webp", name: "Sterling Accountant Hub", w: 480, h: 126 },
 ];
 const clientLoop = [...clients, ...clients];
 const stats = [
   { v: "15+", label: "years in the craft" },
   { v: "50+", label: "projects delivered" },
   { v: "30+", label: "happy clients" },
-  { v: "48h", label: "average turnaround" },
 ];
 ---
 
@@ -23,13 +23,16 @@ const stats = [
   <p class="text-center text-[13px] font-medium tracking-wide text-white/50">Trusted by growing brands</p>
   <div class="marquee-track relative mx-auto mt-8 max-w-3xl overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_15%,#000_85%,transparent)]">
     <div class="animate-marquee flex w-max items-center gap-12" style="--marquee-duration:28s">
-      {clientLoop.map((file) => (
+      {clientLoop.map((c) => (
         <div class="flex h-12 w-28 shrink-0 items-center justify-center">
           <img
-            src={`/clients/${encodeURIComponent(file)}`}
-            alt="Mhal Studio client"
+            src={`/clients/${encodeURIComponent(c.file)}`}
+            alt={c.name}
+            width={c.w}
+            height={c.h}
             loading="lazy"
-            class="max-h-10 max-w-full object-contain opacity-90 transition duration-300 hover:opacity-100"          />
+            class="max-h-10 max-w-full object-contain opacity-90 transition duration-300 hover:opacity-100"
+          />
         </div>
       ))}
     </div>
@@ -38,7 +41,7 @@ const stats = [
 
 <!-- Stat band -->
 <section class="mx-auto max-w-6xl px-6 py-14">
-  <div class="grid grid-cols-2 gap-px overflow-hidden rounded-[22px] border border-line bg-line md:grid-cols-4">
+  <div class="grid grid-cols-1 gap-px overflow-hidden rounded-[22px] border border-line bg-line sm:grid-cols-3">
     {stats.map((s) => (
       <div class="bg-paper px-6 py-10 text-center">
         <div class="font-display text-[clamp(2.4rem,5vw,3.4rem)] font-bold tracking-tight text-ink">{s.v}</div>

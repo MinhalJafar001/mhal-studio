@@ -20,7 +20,7 @@ const POSITION = { center: "object-center", left: "object-left", top: "object-to
       {projects.map((p) => (
         <a href={`/work/${p.id}`} class="group block overflow-hidden rounded-[24px] border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-40px_rgba(14,17,22,0.35)]">
           <div class="h-[52vw] max-h-[360px] overflow-hidden bg-paper md:h-[320px]">
-            <img src={p.data.thumb ?? p.data.cover} alt={p.data.client} loading="lazy" class={`h-full w-full object-cover ${POSITION[p.data.thumbPosition]} transition-transform duration-700 group-hover:scale-105`} />
+            <img src={`/work/${p.id}/card.webp`} alt={p.data.client} width="800" height="500" loading="lazy" class={`h-full w-full object-cover ${POSITION[p.data.thumbPosition]} transition-transform duration-700 group-hover:scale-105`} />
           </div>
           <div class="flex items-end justify-between gap-4 p-6">
             <div>

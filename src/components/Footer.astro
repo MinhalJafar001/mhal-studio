@@ -1,5 +1,9 @@
 ---
-import { EMAIL, PHONE, PHONE_HREF } from "../lib/site";
+import { EMAIL, PHONE, PHONE_HREF, SOCIALS } from "../lib/site";
+const ICONS: Record<string, string> = {
+  Instagram: "M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.88 5.88 0 0 0-2.13 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.71 1.46 1.38 2.13a5.88 5.88 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.13-1.38 5.88 5.88 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.13A5.88 5.88 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z",
+  Threads: "M17.69 11.13a7.6 7.6 0 0 0-.29-.13c-.17-3.13-1.88-4.92-4.75-4.94h-.04c-1.72 0-3.15.73-4.02 2.07l1.58 1.08c.65-.99 1.68-1.2 2.44-1.2h.03c.94.01 1.66.28 2.12.82.34.39.56.93.67 1.62a12.1 12.1 0 0 0-2.71-.13c-2.72.16-4.47 1.74-4.36 3.94.06 1.12.62 2.08 1.57 2.71.81.53 1.85.79 2.93.73 1.42-.08 2.54-.62 3.32-1.61.59-.75.97-1.72 1.13-2.95.68.41 1.18.95 1.46 1.6.47 1.1.5 2.91-.98 4.38-1.29 1.29-2.85 1.85-5.2 1.87-2.61-.02-4.58-.86-5.86-2.48-1.2-1.53-1.82-3.73-1.84-6.55.02-2.82.64-5.02 1.84-6.55 1.28-1.63 3.25-2.46 5.86-2.48 2.63.02 4.63.86 5.96 2.5.65.8 1.14 1.81 1.47 3l1.86-.5c-.4-1.46-1.02-2.73-1.86-3.77C18.33 1.06 15.84.02 12.62 0h-.01C9.4.02 6.94 1.07 5.3 3.13 3.84 4.96 3.09 7.52 3.06 10.73v.02c.03 3.21.78 5.77 2.24 7.6 1.64 2.06 4.1 3.11 7.31 3.13h.01c2.85-.02 4.87-.77 6.53-2.43 2.17-2.17 2.11-4.88 1.39-6.55-.51-1.2-1.49-2.17-2.85-2.81Zm-4.92 4.63c-1.19.07-2.43-.47-2.49-1.62-.05-.85.6-1.8 2.56-1.91a11.4 11.4 0 0 1 2.47.17c-.28 2.79-1.55 3.3-2.54 3.36Z",
+};
 const year = new Date().getFullYear();
 ---
 <footer class="mt-24 bg-ink text-paper">
@@ -8,17 +12,26 @@ const year = new Date().getFullYear();
       <div>
         <div class="flex items-center gap-2.5">
           <span class="flex h-9 w-9 items-center justify-center rounded-[10px] bg-white/10 font-display text-[15px] font-semibold">
-            MH<span class="text-signal-ondark">.</span>
+            MH<span class="text-signal-ondark" aria-hidden="true">.</span>
           </span>
-          <span class="font-display text-[19px] font-semibold">Mhal Studio<span class="text-signal-ondark">.</span></span>
+          <span class="font-display text-[19px] font-semibold">Mhal Studio<span class="text-signal-ondark" aria-hidden="true">.</span></span>
         </div>
         <p class="mt-4 max-w-xs text-[15px] text-white/60">
           Design & development for brands that mean business.
         </p>
+        <ul class="mt-6 flex gap-2.5">
+          {SOCIALS.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noopener" aria-label={`Mhal Studio on ${s.label}`} class="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-white/40 hover:text-white">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={ICONS[s.label]} /></svg>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div>
-        <p class="text-[13px] font-medium uppercase tracking-wider text-white/40">Studio</p>
+        <p class="text-[13px] font-medium uppercase tracking-wider text-white/60">Studio</p>
         <ul class="mt-4 space-y-2.5 text-[15px] text-white/70">
           <li><a href="/work" class="hover:text-white">Work</a></li>
           <li><a href="/services" class="hover:text-white">Services</a></li>
@@ -28,7 +41,7 @@ const year = new Date().getFullYear();
       </div>
 
       <div>
-        <p class="text-[13px] font-medium uppercase tracking-wider text-white/40">Get in touch</p>
+        <p class="text-[13px] font-medium uppercase tracking-wider text-white/60">Get in touch</p>
         <ul class="mt-4 space-y-2.5 text-[15px] text-white/70">
           <li><a href={`mailto:${EMAIL}`} class="hover:text-white">{EMAIL}</a></li>
           <li><a href={PHONE_HREF} class="hover:text-white">{PHONE}</a></li>
@@ -36,7 +49,7 @@ const year = new Date().getFullYear();
       </div>
     </div>
 
-    <div class="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-[14px] text-white/40 md:flex-row md:justify-between">
+    <div class="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-[14px] text-white/60 md:flex-row md:justify-between">
       <span>© {year} Mhal Studio. All rights reserved.</span>
       <span>Boutique web design & development.</span>
     </div>
