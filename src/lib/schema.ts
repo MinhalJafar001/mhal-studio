@@ -67,7 +67,7 @@ export const service = (s: Service) => ({
   "@id": `${url(`/services/${s.slug}`)}#service`,
   name: s.name,
   serviceType: s.name,
-  description: s.metaDescription,
+  description: s.answer,
   url: url(`/services/${s.slug}`),
   provider: { "@id": ORG_ID },
   areaServed: AREA_SERVED,

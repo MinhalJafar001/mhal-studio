@@ -11,6 +11,9 @@ export type Service = {
   metaTitle: string;
   metaDescription: string;
   h1: string;
+  // The direct answer shown at the top of the page: one short paragraph that names the studio,
+  // so an AI assistant or Google snippet can quote it whole and still say who offers it
+  answer: string;
   intro: string[];
   included: string[];
   forWho: string[];
@@ -31,6 +34,7 @@ export const SERVICES: Service[] = [
     metaTitle: "Website Design Services from $300 | Mhal Studio",
     metaDescription: "Custom, conversion-focused website design for small businesses and startups. Responsive layouts and design files ready for any developer, from $300.",
     h1: "Website design that turns visitors into customers.",
+    answer: "Mhal Studio designs custom, conversion-focused websites for small businesses and startups, starting from $300 for design only. You get desktop, tablet and mobile layouts built around your brand, ready to hand to any developer, or we design and build the whole site from $500.",
     intro: [
       "We design custom, responsive websites around one goal: getting the right visitors to take action, whether that's booking a call, buying a product or sending an enquiry. Every layout starts from your brand and your customers, not a template.",
       "You can take the finished design to any developer, or have us build it too.",
@@ -56,6 +60,7 @@ export const SERVICES: Service[] = [
     metaTitle: "Website Development: Framer, Webflow, Shopify, WordPress | Mhal Studio",
     metaDescription: "Fast, easy-to-manage websites built on Framer, Webflow, Shopify, WordPress, Squarespace or custom code, with CMS setup, basic SEO and launch included, from $500.",
     h1: "Websites built on the right platform for you.",
+    answer: "Mhal Studio builds websites on Framer, Webflow, Shopify, WordPress, Squarespace or custom code, starting from $500 designed and built. Every site includes CMS setup so you can edit it yourself, basic SEO setup, launch on your domain and 30 days of minor support.",
     intro: [
       "We build websites on Framer, Webflow, Shopify, WordPress, Squarespace or fully custom code, depending on what the site needs to do and who will update it after launch. We pick the platform with you, not for you.",
       "Every build is fast, responsive and set up so you can edit your own content.",
@@ -82,6 +87,7 @@ export const SERVICES: Service[] = [
     metaTitle: "Affordable Website Design for Small Businesses, from $500 | Mhal Studio",
     metaDescription: "A professional website on a small-business budget: designed and built from $500, with a fixed price, CMS setup, basic SEO and 30 days of support after launch.",
     h1: "A professional website on a small-business budget.",
+    answer: "Mhal Studio builds professional websites for small businesses starting from $500, designed and built, with a fixed price agreed before work starts. That includes a custom design, CMS setup, basic SEO and 30 days of minor support after launch. Design only starts from $300.",
     intro: [
       "You don't need an agency budget to get a website that looks established and brings in enquiries. Our design and build package starts from $500, with a fixed price agreed before any work starts.",
       "One senior designer-developer handles everything, so there are no account managers or handoffs adding to the bill.",
@@ -115,6 +121,7 @@ export const SERVICES: Service[] = [
     metaTitle: "Social Media Management Retainers for Small Businesses | Mhal Studio",
     metaDescription: "Monthly social media retainers: a planned content calendar, on-brand post and carousel designs, short videos and captions for Instagram, Facebook, LinkedIn and TikTok.",
     h1: "Social media that keeps posting, every month.",
+    answer: "Mhal Studio offers monthly social media retainers for small businesses: a planned content calendar, post, carousel and story designs, short videos and captions for Instagram, Facebook, LinkedIn, TikTok, Threads and X. Retainers are quoted after a free call, based on how many posts and videos you need.",
     intro: [
       "Most businesses know they should post more. A social media retainer takes it off your plate: each month we plan your content, design the posts and write the captions, so your feeds stay consistent and on-brand.",
       "We also design one-off social assets, from post and story templates to ad creatives and campaign graphics.",
@@ -140,6 +147,7 @@ export const SERVICES: Service[] = [
     metaTitle: "Animated Explainer Videos, Product Films & Video Ads | Mhal Studio",
     metaDescription: "Animated product films, explainer videos, logo animations, Reels and UGC-style video ads that show what your business does in under a minute.",
     h1: "Animated videos that explain your business in seconds.",
+    answer: "Mhal Studio makes animated product films, explainer videos, logo animations, Reels and UGC-style video ads. Most product and explainer films run 30 to 60 seconds, and each video is quoted after a free call based on its length and style.",
     intro: [
       "Motion makes people stop scrolling. We create animated product films, explainer videos, logo animations and short Reels that show what you do and why it matters, in under a minute.",
       "Every video is designed around your brand. For apps and software, we rebuild your screens so they animate crisply instead of relying on screen recordings.",
@@ -165,6 +173,7 @@ export const SERVICES: Service[] = [
     metaTitle: "Logo & Brand Identity Design from $500 | Mhal Studio",
     metaDescription: "Logo design and complete brand identity: wordmark, colour and type system, and brand guidelines that make your business instantly recognisable, from $500.",
     h1: "A brand people recognise at first glance.",
+    answer: "Mhal Studio designs logos and complete brand identities starting from $500. That includes the logo and wordmark, a colour and type system, brand guidelines and assets for web and social, and you own full rights to the final work on delivery.",
     intro: [
       "Your logo is often the first thing people see. We design logos, colour palettes, typography and brand guidelines that make your business look established and consistent everywhere it appears.",
       "If you also need a website, we can design both in one project so everything matches.",
@@ -189,6 +198,7 @@ export const SERVICES: Service[] = [
     metaTitle: "AI Chatbots & AI Call Answering for Small Businesses | Mhal Studio",
     metaDescription: "AI chat and voice assistants trained on your business that answer questions, book calls and capture leads around the clock, then hand off to you when it matters.",
     h1: "An assistant that answers customers while you're busy.",
+    answer: "Mhal Studio sets up AI chatbots and AI call agents for small businesses. They are trained on your services, prices and FAQs, answer customers day and night, capture leads and book calls, and hand the conversation to you when a person is needed.",
     intro: [
       "AI chat and voice assistants trained on your business answer questions, book calls and capture leads around the clock, then hand off to you when it matters.",
       "Customers get an answer straight away, even after hours, and you get the details of every enquiry.",

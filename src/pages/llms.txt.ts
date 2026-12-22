@@ -8,6 +8,7 @@ import { GENERAL_FAQS, PLATFORMS, SERVICES } from "../lib/services";
 export const GET: APIRoute = async () => {
   const url = (path: string) => new URL(path, SITE_URL).href;
   const work = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
+  const guides = (await getCollection("guides")).sort((a, b) => a.data.order - b.data.order);
   const where = [LOCATION.city, LOCATION.region, LOCATION.country].filter(Boolean).join(", ");
 
   const lines = [
@@ -23,7 +24,7 @@ export const GET: APIRoute = async () => {
     "",
     "## Services",
     "",
-    ...SERVICES.map((s) => `- [${s.name}](${url(`/services/${s.slug}`)}): ${s.short}`),
+    ...SERVICES.map((s) => `- [${s.name}](${url(`/services/${s.slug}`)}): ${s.answer}`),
     "",
     "## Pricing",
     "",
@@ -34,6 +35,9 @@ export const GET: APIRoute = async () => {
     "",
     ...work.map((p) => `- [${p.data.client}](${url(`/work/${p.id}`)}): ${p.data.category}. ${p.data.summary}`),
     "",
+    "## Guides",
+    "",
+    ...guides.flatMap((g) => [`### [${g.data.title}](${url(`/guides/${g.id}`)})`, "", g.data.answer, ""]),
     "## Frequently asked questions",
     "",
     ...GENERAL_FAQS.flatMap((f) => [`### ${f.q}`, "", f.a, ""]),
@@ -42,6 +46,7 @@ export const GET: APIRoute = async () => {
     `- [Home](${url("/")})`,
     `- [Services](${url("/services")})`,
     `- [Work](${url("/work")})`,
+    `- [Guides](${url("/guides")})`,
     `- [About](${url("/about")})`,
     `- [Contact](${url("/contact")})`,
     "",
