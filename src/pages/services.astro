@@ -1,33 +1,31 @@
 ---
 import { BOOKING_URL } from "../lib/site";
 import Layout from "../layouts/Layout.astro";
-const services = [
-  { n: "01", t: "Website Design", d: "Conversion-focused, on-brand design that makes you look like the leader in your space. Every layout is built to guide visitors toward taking action.", points: ["Custom, responsive design", "Conversion-focused layouts", "Brand-aligned visuals"] },
-  { n: "02", t: "Website Development", d: "Built on the right platform for you — Framer, Webflow, Shopify, WordPress, or fully custom code. Fast, reliable, and easy for you to manage.", points: ["Framer, Webflow, Shopify & more", "Custom code when you need it", "CMS setup + basic SEO"] },
-  { n: "03", t: "Social Media Assets", d: "Scroll-stopping posts, ads, and templates designed around your brand, so every feed and campaign looks consistent and professional.", points: ["Post & story templates", "Ad creatives", "Platform-ready sizes"] },
-  { n: "04", t: "Logo & Brand Identity", d: "Logos, colour systems, and visual guidelines that make you instantly recognisable and build trust from the first impression.", points: ["Logo & wordmark", "Colour & type system", "Brand guidelines"] },
-  { n: "05", t: "Chat & Call Bots", d: "AI chat and voice assistants trained on your business — answering questions, booking calls, and capturing leads around the clock, then handing off to you when it matters.", points: ["Website chatbots", "AI call answering", "Lead capture & booking"] },
-];
+import { SERVICES } from "../lib/services";
+import { breadcrumbs } from "../lib/schema";
+// Every service has its own page; this list links to them
+const services = SERVICES.map((sv, i) => ({ n: String(i + 1).padStart(2, "0"), t: sv.name, d: sv.short, href: `/services/${sv.slug}`, points: sv.included.slice(0, 3) }));
 const total = String(services.length).padStart(2, "0");
 ---
-<Layout title="Services — Mhal Studio" description="Website design, development, social media assets, brand identity, and AI chat & call bots.">
+<Layout title="Web Design, Social Media & Animation Services | Mhal Studio" description="Website design and development from $500, brand identity, monthly social media retainers, animated videos and AI chatbots for small businesses and startups." schema={[breadcrumbs([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])]}>
   <section class="mx-auto max-w-6xl px-6 py-16 md:py-24">
     <div class="max-w-xl">
       <p class="text-[14px] font-medium text-signal">Services</p>
       <h1 class="mt-3 font-display text-[clamp(2.4rem,5vw,3.8rem)] font-semibold text-ink">Everything your website needs.</h1>
       <p class="mt-4 text-[17px] leading-relaxed text-slate">
-        Design and development under one roof — so you get a site that looks great and actually performs.
+        Websites, brands, social media and video under one roof, so everything you put online looks like it belongs together.
       </p>
     </div>
 
     <div class="mt-16 space-y-4">
       {services.map((s) => (
-        <div class="group grid gap-6 rounded-[24px] border border-line bg-surface p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(14,17,22,0.3)] md:grid-cols-[0.5fr_1fr] md:p-10">
+        <div class="group relative grid gap-6 rounded-[24px] border border-line bg-surface p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(14,17,22,0.3)] md:grid-cols-[0.5fr_1fr] md:p-10">
           <div class="flex flex-col items-start gap-5">
             <span class="font-display font-bold leading-none">
               <span class="text-[44px] text-signal/30 transition-colors duration-300 group-hover:text-signal/60">{s.n}</span><span class="text-[18px] text-signal/25 transition-colors duration-300 group-hover:text-signal/45">/{total}</span>
             </span>
-            <h2 class="font-display text-[26px] font-semibold text-ink">{s.t}</h2>
+            <h2 class="font-display text-[26px] font-semibold text-ink"><a href={s.href} class="after:absolute after:inset-0">{s.t}</a></h2>
+            <span class="text-[15px] font-medium text-signal" aria-hidden="true">See details →</span>
           </div>
           <div>
             <p class="text-[16px] leading-relaxed text-slate">{s.d}</p>

@@ -1,0 +1,127 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Faq from "../../components/Faq.astro";
+import { BOOKING_URL, REMOTE_LINE } from "../../lib/site";
+import { SERVICES, type Service } from "../../lib/services";
+import { breadcrumbs, faqPage, service as serviceSchema } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+
+const { s } = Astro.props as { s: Service };
+
+// Real case studies that used this service, so every claim on the page has work behind it
+const work = (await getCollection("work"))
+  .filter((p) => p.data.services.some((tag) => s.workTags.includes(tag)))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4);
+const others = SERVICES.filter((o) => o.slug !== s.slug);
+---
+<Layout
+  title={s.metaTitle}
+  description={s.metaDescription}
+  schema={[
+    serviceSchema(s),
+    faqPage(s.faqs),
+    breadcrumbs([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: s.name, path: `/services/${s.slug}` }]),
+  ]}
+>
+  <section class="mx-auto max-w-6xl px-6 py-16 md:py-24">
+    <nav aria-label="Breadcrumb" class="text-[14px] text-slate">
+      <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span>
+      <a href="/services" class="hover:text-ink">Services</a> <span aria-hidden="true">/</span>
+      <span class="text-ink">{s.name}</span>
+    </nav>
+
+    <div class="mt-8 grid gap-12 md:grid-cols-[1.2fr_0.8fr]">
+      <div>
+        <p class="text-[14px] font-medium text-signal">{s.name}</p>
+        <h1 class="mt-3 font-display text-[clamp(2.3rem,5vw,3.6rem)] font-semibold leading-tight text-ink">{s.h1}</h1>
+        {s.intro.map((para) => <p class="mt-5 text-[17px] leading-relaxed text-slate">{para}</p>)}
+        <p class="mt-5 text-[17px] leading-relaxed text-slate">{REMOTE_LINE}</p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href={BOOKING_URL} target="_blank" rel="noopener" class="rounded-full bg-signal px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-signal-hover">Book a free call</a>
+          <a href="/contact" class="rounded-full border border-line bg-surface px-6 py-3 text-[15px] font-medium text-ink transition-colors hover:border-ink/30">Get a quote</a>
+        </div>
+      </div>
+
+      <aside class="h-fit rounded-[22px] border border-line bg-surface p-7">
+        {s.price ? (
+          <div>
+            <span class="text-[13px] text-slate">Starting from</span>
+            <p class="font-display text-[38px] font-bold leading-none text-ink">{s.price.from}</p>
+            <p class="mt-2 text-[15px] text-slate">{s.price.note}</p>
+          </div>
+        ) : (
+          <div>
+            <span class="text-[13px] text-slate">Pricing</span>
+            <p class="font-display text-[26px] font-bold leading-tight text-ink">Custom quote</p>
+            <p class="mt-2 text-[15px] text-slate">{s.quoteNote}</p>
+          </div>
+        )}
+        <h2 class="mt-6 border-t border-line pt-6 text-[15px] font-semibold text-ink">What's included</h2>
+        <ul class="mt-4 space-y-3">
+          {s.included.map((f) => (
+            <li class="flex items-start gap-3 text-[15px] text-ink"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-signal/10 text-[11px] text-signal" aria-hidden="true">✓</span>{f}</li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+
+    <div class="mt-20 grid gap-5 md:grid-cols-2">
+      <div class="rounded-[20px] border border-line bg-surface p-7">
+        <h2 class="font-display text-[22px] font-semibold text-ink">Who it's for</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-[16px] leading-relaxed text-slate">
+          {s.forWho.map((w) => <li>{w}</li>)}
+        </ul>
+      </div>
+      {s.extra && (
+        <div class="rounded-[20px] border border-line bg-surface p-7">
+          <h2 class="font-display text-[22px] font-semibold text-ink">{s.extra.title}</h2>
+          <ul class="mt-4 list-disc space-y-2 pl-5 text-[16px] leading-relaxed text-slate">
+            {s.extra.points.map((w) => <li>{w}</li>)}
+          </ul>
+        </div>
+      )}
+    </div>
+
+    {work.length > 0 && (
+      <div class="mt-20">
+        <h2 class="font-display text-[clamp(1.8rem,4vw,2.6rem)] font-semibold text-ink">Related work</h2>
+        <div class="mt-8 grid gap-5 sm:grid-cols-2">
+          {work.map((p) => (
+            <a href={`/work/${p.id}`} class="group block overflow-hidden rounded-[20px] border border-line bg-surface transition-all duration-300 hover:-translate-y-1">
+              <div class="h-56 overflow-hidden bg-paper">
+                <img src={`/work/${p.id}/card.webp`} alt={`${p.data.client}: ${p.data.summary}`} width="800" height="500" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              </div>
+              <div class="p-6">
+                <span class="text-[13px] font-medium text-signal">{p.data.category}</span>
+                <h3 class="mt-1.5 font-display text-[21px] font-semibold text-ink">{p.data.client}</h3>
+                <p class="mt-1 text-[15px] text-slate">{p.data.summary}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+  </section>
+
+  <Faq faqs={s.faqs} heading={`${s.name}: questions, answered.`} />
+
+  <section class="mx-auto max-w-6xl px-6 pb-8">
+    <h2 class="font-display text-[22px] font-semibold text-ink">Other services</h2>
+    <ul class="mt-4 flex flex-wrap gap-2.5">
+      {others.map((o) => (
+        <li><a href={`/services/${o.slug}`} class="inline-block rounded-full border border-line bg-surface px-4 py-2 text-[15px] text-ink transition-colors hover:border-signal hover:text-signal">{o.name}</a></li>
+      ))}
+    </ul>
+
+    <div class="mt-14 rounded-[24px] bg-signal px-8 py-12 text-center text-white">
+      <h2 class="font-display text-[clamp(1.6rem,3.5vw,2.4rem)] font-semibold">Not sure where to start?</h2>
+      <p class="mx-auto mt-3 max-w-md text-[16px] text-white/75">Book a free consultation and website audit, and we'll help you figure out the right approach.</p>
+      <a href={BOOKING_URL} target="_blank" rel="noopener" class="mt-7 inline-block rounded-full bg-white px-7 py-3.5 text-[15px] font-medium text-ink transition-colors hover:bg-white/90">Book a call</a>
+    </div>
+  </section>
+</Layout>

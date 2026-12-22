@@ -1,6 +1,7 @@
 ---
 import { BOOKING_URL } from "../lib/site";
 import Layout from "../layouts/Layout.astro";
+import { breadcrumbs } from "../lib/schema";
 const chips = ["Strategy", "UI/UX", "Framer", "Webflow", "Shopify", "WordPress", "Custom Code", "Brand Identity", "AI Workflows"];
 const values = [
   { t: "Senior, always", d: "You work directly with an experienced designer-developer — never a junior or an account manager.", icon: "award" },
@@ -9,7 +10,7 @@ const values = [
   { t: "Clear & direct", d: "Fixed pricing, honest timelines, and direct access to the person doing the work.", icon: "chat" },
 ];
 ---
-<Layout title="About — Mhal Studio" description="A boutique web design and development studio. Senior, hands-on work for brands that mean business.">
+<Layout title="About Mhal Studio | Boutique Web Design & Development Studio" description="Mhal Studio is a boutique web design and development studio. You work directly with a senior designer-developer on your website, brand, social media and video." schema={[breadcrumbs([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])]}>
   <section class="mx-auto max-w-6xl px-6 py-16 md:py-24">
     <div class="grid items-center gap-12 md:grid-cols-[0.85fr_1.15fr]">
       <figure class="overflow-hidden rounded-[24px] border border-line bg-surface">

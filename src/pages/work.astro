@@ -1,12 +1,13 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { breadcrumbs } from "../lib/schema";
 import { getCollection } from "astro:content";
 
 // Every case study in src/content/work/, in the order set by each file's `order`
 const projects = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
 const POSITION = { center: "object-center", left: "object-left", top: "object-top" };
 ---
-<Layout title="Work — Mhal Studio" description="Selected websites, brands, campaigns and design work by Mhal Studio.">
+<Layout title="Our Work: Websites, Brands, Social Media & Animation | Mhal Studio" description="Case studies from Mhal Studio: website design and development, brand identity, social media creatives, ad campaigns and animated product films." schema={[breadcrumbs([{ name: "Home", path: "/" }, { name: "Work", path: "/work" }])]}>
   <section class="mx-auto max-w-6xl px-6 py-16 md:py-24">
     <div class="max-w-xl">
       <p class="text-[14px] font-medium text-signal">Selected work</p>

@@ -5,9 +5,9 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 
-// The site's public address: Vercel's production domain (mhal-studio.vercel.app now, mhalstudio.com automatically
-// once that domain is added in Vercel). Used for canonical URLs, the sitemap and social preview links.
-const SITE = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://mhalstudio.com';
+// The site's public address, used for canonical URLs, the sitemap and social preview links.
+// Fixed to the real domain so a vercel.app or preview address can never become the canonical one.
+const SITE = 'https://mhalstudio.com';
 
 export default defineConfig({
   site: SITE,

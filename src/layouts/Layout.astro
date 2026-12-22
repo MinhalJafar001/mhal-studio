@@ -2,31 +2,28 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { EMAIL, SOCIALS } from "../lib/site";
+import { SITE_URL } from "../lib/site";
+import { organization, website } from "../lib/schema";
 
 const {
-  title = "Mhal Studio — Design & development for brands that mean business",
-  description = "Boutique web design and development studio. Fast, beautiful websites that convert — built on Framer, Webflow, Shopify, WordPress, or custom code.",
+  title = "Mhal Studio | Website Design & Development for Small Businesses",
+  description = "Affordable website design and development from $500, plus brand identity, social media retainers, animated videos and AI chatbots for small businesses.",
   image = "/og-image.jpg",
+  type = "website",
+  // Extra JSON-LD nodes for this page (FAQ, breadcrumbs, service...). The studio and website nodes are always added.
+  schema = [],
+  noindex = false,
 } = Astro.props;
 
-const siteURL = Astro.site ?? new URL("https://mhalstudio.com");
+// Always the public domain, so preview and vercel.app addresses never compete with mhalstudio.com
+const siteURL = new URL(SITE_URL);
 const canonicalURL = new URL(Astro.url.pathname, siteURL);
 // Social networks need a full address for the preview image
 const imageURL = new URL(image, siteURL).href;
 
-const schema = {
+const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Mhal Studio",
-  description: description,
-  url: siteURL.origin,
-  email: EMAIL,
-  telephone: "+18027219410",
-  priceRange: "$$",
-  areaServed: "Worldwide",
-  serviceType: ["Website Design", "Website Development", "Social Media Assets", "Logo & Brand Identity", "Chat & Call Bots"],
-  sameAs: SOCIALS.map((s) => s.href),
+  "@graph": [organization(), website(), ...schema],
 };
 ---
 <!doctype html>
@@ -45,9 +42,12 @@ const schema = {
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"} />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Mhal Studio summary for AI assistants" />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
@@ -63,17 +63,25 @@ const schema = {
     <meta name="twitter:image" content={imageURL} />
 
     <!-- JSON-LD schema -->
-    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Crisp chat (async, public pages only) -->
+    <!-- Crisp chat (public pages only). Loaded once the page is idle, so it never slows the first paint -->
     <script is:inline>
       window.$crisp = [];
       window.CRISP_WEBSITE_ID = "6760fba7-af86-4657-918b-d6988833390b";
       (function () {
-        var s = document.createElement("script");
-        s.src = "https://client.crisp.chat/l.js";
-        s.async = true;
-        document.head.appendChild(s);
+        function load() {
+          var s = document.createElement("script");
+          s.src = "https://client.crisp.chat/l.js";
+          s.async = true;
+          document.head.appendChild(s);
+        }
+        function idle() {
+          if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 4000 });
+          else setTimeout(load, 2000);
+        }
+        if (document.readyState === "complete") idle();
+        else window.addEventListener("load", idle, { once: true });
       })();
     </script>
   </head>
