@@ -3,6 +3,8 @@ import sharp from "sharp";
 import { join } from "node:path";
 import { BOOKING_URL } from "../../lib/site";
 import Layout from "../../layouts/Layout.astro";
+import { ORG_ID, breadcrumbs } from "../../lib/schema";
+import { SITE_URL } from "../../lib/site";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
@@ -30,13 +32,30 @@ const cover = { src: d.cover, ...(await size(d.cover)) };
 const gallery = await Promise.all(d.gallery.map(async (g) => ({ ...g, ...(await size(g.src)) })));
 const isWide = (img: { width: number; height: number }) => img.width / img.height >= 1.25;
 
+const pageURL = new URL(`/work/${project.id}`, SITE_URL).href;
+const caseSchema = [
+  {
+    "@type": "CreativeWork",
+    "@id": `${pageURL}#work`,
+    name: d.title,
+    headline: d.title,
+    description: d.summary,
+    url: pageURL,
+    image: new URL(d.cover, SITE_URL).href,
+    creator: { "@id": ORG_ID },
+    about: d.client,
+    keywords: [d.category, ...d.services, d.platform].filter(Boolean).join(", "),
+  },
+  breadcrumbs([{ name: "Home", path: "/" }, { name: "Work", path: "/work" }, { name: d.client, path: `/work/${project.id}` }]),
+];
+
 const facts = [
   ["Client", d.client],
   ["Platform", d.platform],
   ["Services", d.services.join(", ")],
 ].filter(([, v]) => v) as [string, string][];
 ---
-<Layout title={`${d.client} — Mhal Studio`} description={d.summary} image={d.cover}>
+<Layout title={`${d.client}: ${d.category} Case Study | Mhal Studio`} description={d.summary} image={d.cover} type="article" schema={caseSchema}>
   <article class="mx-auto max-w-5xl px-6 py-16 md:py-24">
     <!-- Header -->
     <a href="/work" class="text-[15px] text-slate transition-colors hover:text-ink">← Back to work</a>

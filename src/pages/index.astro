@@ -14,8 +14,10 @@ import About from "../components/About.astro";
 import Pricing from "../components/Pricing.astro";
 import Faq from "../components/Faq.astro";
 import FinalCta from "../components/FinalCta.astro";
+import { GENERAL_FAQS } from "../lib/services";
+import { faqPage } from "../lib/schema";
 ---
-<Layout>
+<Layout schema={[faqPage(GENERAL_FAQS)]}>
   <Hero />
   <Highlights />
   <Tools />
