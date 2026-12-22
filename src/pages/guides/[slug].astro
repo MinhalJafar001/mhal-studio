@@ -1,0 +1,74 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Faq from "../../components/Faq.astro";
+import { BOOKING_URL, SITE_URL } from "../../lib/site";
+import { serviceBySlug } from "../../lib/services";
+import { ORG_ID, breadcrumbs, faqPage } from "../../lib/schema";
+
+export async function getStaticPaths() {
+  const guides = await getCollection("guides");
+  return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+const { Content } = await render(guide);
+const d = guide.data;
+const service = serviceBySlug(d.service);
+const pageURL = new URL(`/guides/${guide.id}`, SITE_URL).href;
+const updated = d.updated ?? d.published;
+const fmt = (date: Date) => date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+
+const schema = [
+  {
+    "@type": "Article",
+    "@id": `${pageURL}#article`,
+    headline: d.title,
+    description: d.answer,
+    url: pageURL,
+    mainEntityOfPage: pageURL,
+    datePublished: d.published.toISOString(),
+    dateModified: updated.toISOString(),
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    image: new URL("/og-image.jpg", SITE_URL).href,
+    inLanguage: "en",
+  },
+  ...(d.faqs.length ? [faqPage([{ q: d.title, a: d.answer }, ...d.faqs])] : [faqPage([{ q: d.title, a: d.answer }])]),
+  breadcrumbs([{ name: "Home", path: "/" }, { name: "Guides", path: "/guides" }, { name: d.title, path: `/guides/${guide.id}` }]),
+];
+---
+<Layout title={`${d.title} | Mhal Studio`} description={d.description} type="article" schema={schema}>
+  <article class="mx-auto max-w-3xl px-6 py-16 md:py-24">
+    <nav aria-label="Breadcrumb" class="text-[14px] text-slate">
+      <a href="/" class="hover:text-ink">Home</a> <span aria-hidden="true">/</span>
+      <a href="/guides" class="hover:text-ink">Guides</a>
+    </nav>
+    <h1 class="mt-6 font-display text-[clamp(2.1rem,4.6vw,3.2rem)] font-semibold leading-tight text-ink">{d.title}</h1>
+    <p class="mt-4 text-[14px] text-slate">By Mhal Studio · Updated <time datetime={updated.toISOString()}>{fmt(updated)}</time></p>
+
+    <!-- Direct answer first: what search snippets and AI assistants quote -->
+    <div class="answer-summary mt-8 rounded-[18px] border border-signal/25 bg-signal/5 p-6">
+      <p class="text-[13px] font-medium uppercase tracking-wider text-signal">Short answer</p>
+      <p class="mt-2 text-[18px] leading-relaxed text-ink">{d.answer}</p>
+    </div>
+
+    <div class="guide-body mt-10 text-[17px] leading-relaxed text-slate [&_a]:font-medium [&_a]:text-signal [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-12 [&_h2]:font-display [&_h2]:text-[24px] [&_h2]:font-semibold [&_h2]:leading-snug [&_h2]:text-ink [&_li]:mt-2 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-4 [&_strong]:text-ink [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6">
+      <Content />
+    </div>
+
+    {service && (
+      <div class="mt-14 rounded-[20px] border border-line bg-surface p-7">
+        <p class="text-[13px] font-medium text-signal">Related service</p>
+        <h2 class="mt-1.5 font-display text-[22px] font-semibold text-ink"><a href={`/services/${service.slug}`} class="hover:text-signal">{service.name}</a></h2>
+        <p class="mt-2 text-[15px] text-slate">{service.short}</p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a href={`/services/${service.slug}`} class="rounded-full border border-line px-5 py-2.5 text-[15px] font-medium text-ink transition-colors hover:border-ink/30">See the service</a>
+          <a href={BOOKING_URL} target="_blank" rel="noopener" class="rounded-full bg-signal px-5 py-2.5 text-[15px] font-medium text-white transition-colors hover:bg-signal-hover">Book a free call</a>
+        </div>
+      </div>
+    )}
+  </article>
+
+  {d.faqs.length > 0 && <Faq faqs={d.faqs} heading="More questions, answered." />}
+</Layout>

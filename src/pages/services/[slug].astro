@@ -18,6 +18,7 @@ const work = (await getCollection("work"))
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 4);
 const others = SERVICES.filter((o) => o.slug !== s.slug);
+const guides = (await getCollection("guides")).filter((g) => g.data.service === s.slug);
 ---
 <Layout
   title={s.metaTitle}
@@ -39,6 +40,11 @@ const others = SERVICES.filter((o) => o.slug !== s.slug);
       <div>
         <p class="text-[14px] font-medium text-signal">{s.name}</p>
         <h1 class="mt-3 font-display text-[clamp(2.3rem,5vw,3.6rem)] font-semibold leading-tight text-ink">{s.h1}</h1>
+        <!-- Direct answer first: what search snippets and AI assistants quote -->
+        <div class="answer-summary mt-6 rounded-[18px] border border-signal/25 bg-signal/5 p-5">
+          <p class="text-[13px] font-medium uppercase tracking-wider text-signal">In short</p>
+          <p class="mt-2 text-[17px] leading-relaxed text-ink">{s.answer}</p>
+        </div>
         {s.intro.map((para) => <p class="mt-5 text-[17px] leading-relaxed text-slate">{para}</p>)}
         <p class="mt-5 text-[17px] leading-relaxed text-slate">{REMOTE_LINE}</p>
         <div class="mt-8 flex flex-wrap items-center gap-3">
@@ -107,6 +113,15 @@ const others = SERVICES.filter((o) => o.slug !== s.slug);
       </div>
     )}
   </section>
+
+  {guides.length > 0 && (
+    <section class="mx-auto max-w-6xl px-6">
+      <h2 class="font-display text-[22px] font-semibold text-ink">Read the guide</h2>
+      <ul class="mt-4 space-y-2">
+        {guides.map((g) => <li><a href={`/guides/${g.id}`} class="text-[17px] font-medium text-signal underline underline-offset-4">{g.data.title}</a></li>)}
+      </ul>
+    </section>
+  )}
 
   <Faq faqs={s.faqs} heading={`${s.name}: questions, answered.`} />
 

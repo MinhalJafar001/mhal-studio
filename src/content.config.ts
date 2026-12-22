@@ -26,4 +26,20 @@ const work = defineCollection({
   }),
 });
 
-export const collections = { work };
+// Guides: src/content/guides/<slug>.md, one plain-English answer to one question people ask
+// Google or an AI assistant. The `answer` is shown first and quoted by answer engines.
+const guides = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/guides" }),
+  schema: z.object({
+    title: z.string(), // the question, as people ask it
+    description: z.string(), // meta description
+    answer: z.string(), // 40-60 word direct answer
+    service: z.string(), // slug of the related /services page
+    published: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    order: z.number().default(100),
+  }),
+});
+
+export const collections = { work, guides };
