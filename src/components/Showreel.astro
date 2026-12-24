@@ -1,0 +1,93 @@
+---
+// 30-second reel of studio work. Files live in public/reel/.
+// Only the still frame loads with the page; the script below fetches the video once the reel
+// scrolls into view, so it never slows the first paint.
+---
+<section id="showreel" class="mx-auto max-w-6xl px-6 py-14 md:py-20">
+  <div class="grid items-center gap-8 md:grid-cols-[0.75fr_1.25fr] md:gap-12">
+    <div>
+      <p class="text-[14px] font-medium text-signal">Showreel</p>
+      <h2 class="mt-3 font-display text-[clamp(2rem,4.4vw,3.4rem)] font-semibold text-ink">Thirty seconds of our work.</h2>
+      <p class="mt-4 max-w-md text-[17px] leading-relaxed text-slate">
+        A quick look at the websites, web apps, brand identities, ads and videos we make.
+      </p>
+      <a href="/work" class="mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-3 text-[15px] font-medium text-ink transition-colors hover:border-ink/30">
+        View all work
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="reel relative aspect-[4/3] overflow-hidden rounded-[24px] border border-line bg-ink shadow-[0_40px_90px_-40px_rgba(14,17,22,0.35)]">
+      <picture>
+        <!-- Visitors who turn motion off see an overview of the work instead of the opening frame -->
+        <source media="(prefers-reduced-motion: reduce)" srcset="/reel/overview.webp" />
+        <source media="(max-width: 767px)" srcset="/reel/poster-720.webp" />
+        <img src="/reel/poster.webp" alt="Showreel of websites, web apps, brand identities, ads and videos by Mhal Studio" width="1280" height="960" loading="lazy" class="h-full w-full object-cover" />
+      </picture>
+      <video
+        class="reel-video absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300"
+        data-src="/reel/showreel-1280.mp4"
+        data-src-small="/reel/showreel-720.mp4"
+        width="1280"
+        height="960"
+        muted
+        loop
+        playsinline
+        preload="none"
+        disablepictureinpicture
+        aria-hidden="true"
+        tabindex="-1"></video>
+      <button type="button" aria-label="Play showreel" class="reel-toggle absolute bottom-3 right-3 flex h-11 w-11 items-center justify-center rounded-full bg-ink/60 text-white backdrop-blur transition-colors hover:bg-ink/80 focus-visible:outline-white md:bottom-4 md:right-4">
+        <svg class="reel-icon-play h-4 w-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.2v11.6a.6.6 0 0 0 .92.5l9-5.8a.6.6 0 0 0 0-1l-9-5.8A.6.6 0 0 0 4 2.2z" /></svg>
+        <svg class="reel-icon-pause hidden h-4 w-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z" /></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const reel = document.querySelector<HTMLElement>(".reel");
+  const video = reel?.querySelector<HTMLVideoElement>(".reel-video");
+  const toggle = reel?.querySelector<HTMLButtonElement>(".reel-toggle");
+
+  if (reel && video && toggle) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData === true;
+    // Plays by itself only when the visitor allows motion and isn't saving data; otherwise the button starts it
+    let wantsPlay = !reducedMotion && !saveData;
+
+    const play = () => {
+      if (!video.src) {
+        const small = window.matchMedia("(max-width: 767px)").matches;
+        video.src = (small ? video.dataset.srcSmall : video.dataset.src) ?? "";
+      }
+      // Browsers can refuse autoplay (e.g. low power mode); the still frame and play button stay
+      video.play().catch(() => {});
+    };
+
+    const showState = () => {
+      const playing = !video.paused;
+      toggle.setAttribute("aria-label", playing ? "Pause showreel" : "Play showreel");
+      toggle.querySelector(".reel-icon-play")?.classList.toggle("hidden", playing);
+      toggle.querySelector(".reel-icon-pause")?.classList.toggle("hidden", !playing);
+    };
+    video.addEventListener("play", showState);
+    video.addEventListener("pause", showState);
+    video.addEventListener("playing", () => video.classList.remove("opacity-0"), { once: true });
+
+    toggle.addEventListener("click", () => {
+      wantsPlay = video.paused;
+      if (wantsPlay) play();
+      else video.pause();
+    });
+
+    // Load and play while on screen, pause when scrolled away
+    new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && wantsPlay) play();
+        else if (!entry.isIntersecting) video.pause();
+      },
+      { threshold: 0.25 },
+    ).observe(reel);
+  }
+</script>
